@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Inicial | Desafio Front-end II</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Desafio Desenvolvimento Front-end II</h1>
+    </header>
+    
+    <main class="container">
+        <h2>Informações Pessoais do Aluno</h2>
+        <div class="info-card">
+            <p><strong>Nome Completo:</strong> Nilton Neves Da Silva Júnior</p>
+            <p><strong>Data:</strong> 09 Novembro de 2025</p>
+            <p><strong>Projeto:</strong> Implementação de Fluxo e Validação de Formulário com JavaScript.</p>
+        </div>
+        
+        <div class="action-area">
+            <h3>Acesse o Formulário para Teste:</h3>
+            <a href="form.html" class="button">Preencher Formulário</a>
+        </div>
+
+        <section id="last-data">
+            <h4>Último Envio Salvo (Simulação)</h4>
+            <p id="data-display">Aguardando confirmação do primeiro envio...</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Niltão</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const lastData = localStorage.getItem('dadosFinais');
+            const displayElement = document.getElementById('data-display');
+            
+            if (lastData) {
+                try {
+                    const dados = JSON.parse(lastData);
+                    displayElement.innerHTML = 
+                        `Nome: <strong>${dados.nome} ${dados.sobrenome}</strong> | Email: ${dados.email} | Idade: ${dados.idade}`;
+                } catch (e) {
+                    displayElement.textContent = "Erro ao carregar dados salvos.";
+                }
+            }
+        });
+    </script>
+</body>
+</html>
